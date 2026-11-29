@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RITESH DIAMOND STORE — Demo</title>
+<style>
+:root{--bg:#070b16;--panel:#101a30;--panel2:#0b1427;--blue:#25baff;--cyan:#70e5ff;--text:#eef7ff;--muted:#9db0c9;--line:#1e3658}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#123c68 0,#070b16 45%);color:var(--text);font:16px system-ui,Arial,sans-serif}
+header{padding:22px 16px;text-align:center;border-bottom:1px solid var(--line);background:#07101ee8}
+.logo{font-size:13px;letter-spacing:4px;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(28px,6vw,48px);margin:10px 0 6px}.hero p{color:var(--muted);margin:0}
+.wrap{max-width:1000px;margin:auto;padding:22px 16px 50px}.notice{border:1px solid #24517a;background:#0b1d33;border-radius:14px;padding:12px 14px;color:#c9eaff;font-size:13px;margin:18px 0}
+h2{font-size:22px;margin:28px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}
+.card{background:linear-gradient(145deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 10px 28px #0005}
+.card .tag{font-size:11px;color:var(--cyan);letter-spacing:1.5px;font-weight:800}.card h3{margin:8px 0;font-size:19px}.price{font-size:27px;font-weight:850;color:#fff}.sub{color:var(--muted);font-size:13px;min-height:36px}
+button{border:0;border-radius:11px;padding:11px 15px;background:linear-gradient(90deg,#087bd7,#21c8f5);color:#001326;font-weight:800;cursor:pointer;width:100%;margin-top:12px}
+button.secondary{background:#162b49;color:#dff5ff;border:1px solid #2b4d75}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #315073;background:#071326;color:white;margin:7px 0 12px}
+label{font-size:13px;color:#b9cde3}
+footer{text-align:center;color:#8095b2;padding:25px;font-size:12px}
+#msg{color:#8fe9ff;font-size:13px;min-height:20px;margin-top:8px}
+</style>
+</head>
+<body>
+<header><div class="logo">RITESH • OFFICIAL DEMO</div><div class="hero"><h1>💎 RITESH DIAMOND STORE</h1><p>Free Fire top-up storefront concept</p></div></header>
+<main class="wrap">
+<div class="notice">DEMO WEBSITE — Prices and buttons are for preview only. No payment is collected and no diamonds or memberships are delivered through this demo.</div>
+<h2>💎 Diamond Packs</h2>
+<div class="grid">
+<div class="card"><div class="tag">STARTER</div><h3>100 Diamonds</h3><div class="price">₹80</div><div class="sub">Demo price</div><button onclick="choose('100 Diamonds — ₹80')">Select pack</button></div>
+<div class="card"><div class="tag">POPULAR</div><h3>310 Diamonds</h3><div class="price">₹240</div><div class="sub">Demo price</div><button onclick="choose('310 Diamonds — ₹240')">Select pack</button></div>
+<div class="card"><div class="tag">VALUE</div><h3>520 Diamonds</h3><div class="price">₹399</div><div class="sub">Demo price</div><button onclick="choose('520 Diamonds — ₹399')">Select pack</button></div>
+<div class="card"><div class="tag">BEST VALUE</div><h3>1060 Diamonds</h3><div class="price">₹499</div><div class="sub">Demo price</div><button onclick="choose('1060 Diamonds — ₹499')">Select pack</button></div>
+<div class="card"><div class="tag">MEGA</div><h3>2180 Diamonds</h3><div class="price">₹999</div><div class="sub">Demo price</div><button onclick="choose('2180 Diamonds — ₹999')">Select pack</button></div>
+</div>
+<h2>📅 Membership</h2>
+<div class="grid">
+<div class="card"><div class="tag">WEEKLY</div><h3>Weekly Membership</h3><div class="price">₹99</div><div class="sub">Demo price • 7-day plan</div><button onclick="choose('Weekly Membership — ₹99')">Select membership</button></div>
+<div class="card"><div class="tag">MONTHLY</div><h3>Monthly Membership</h3><div class="price">₹499</div><div class="sub">Demo price • 30-day plan</div><button onclick="choose('Monthly Membership — ₹499')">Select membership</button></div>
+</div>
+<h2>🎮 Demo Order Form</h2>
+<div class="two">
+<div class="card">
+<label for="uid">Player UID (demo only)</label><input id="uid" placeholder="Enter a sample UID">
+<label for="item">Selected item</label><input id="item" placeholder="Choose a pack above" readonly>
+<button onclick="placeOrder()">Preview order</button><div id="msg"></div>
+</div>
+<div class="card">
+<div class="tag">PAYMENT SECTION</div><h3>UPI QR + UPI ID</h3><p class="sub">Payment area reserved for the owner's verified details.</p>
+<p style="color:#b8d8f0;font-size:13px">Payment is disabled in this demo. Add a verified QR/UPI ID and secure payment provider only when the store is properly set up with an adult's help.</p>
+<button class="secondary" onclick="alert('Demo only — payment is not enabled.')">Payment unavailable in demo</button>
+</div>
+</div>
+<h2>👑 Owner / Admin</h2>
+<div class="card"><h3>RITESH — Store Owner</h3><p class="sub">This preview has no live admin login, order database, or payment verification. Those require secure hosting and a backend.</p></div>
+</main>
+<footer>© RITESH DIAMOND STORE • Unofficial fan-made demo. Not affiliated with Garena or Free Fire.</footer>
+<script>
+function choose(v){document.getElementById('item').value=v;document.getElementById('msg').textContent='Selected: '+v+' (preview only)';}
+function placeOrder(){const uid=document.getElementById('uid').value.trim(),item=document.getElementById('item').value;if(!item){document.getElementById('msg').textContent='Please select a pack first.';return;}if(!uid){document.getElementById('msg').textContent='Enter a sample UID to preview the form.';return;}document.getElementById('msg').textContent='Demo preview ready for '+uid+' • '+item+'. No real order was sent.';}
+</script>
+</body></html>
